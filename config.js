@@ -25,7 +25,7 @@ window.MARINA_CONFIG = {
   // Фирменный портрет и логотип из папки assets/
   photoUrl: "./assets/marina-portrait.jpg",
 
-  // Авто-отправка заявок через Telegram-бота
+  // Авто-отправка заявок через Telegram-бота и напрямую в Android-CRM
   telegramBotToken: "9171798064:AAEmEeECCihMQUGDpSaBaLGkw3s7-hUYbQE",
   telegramChatId: "843110479",
   crmSyncTopic: "nashe_marina_843110479_k7m9p3q2"

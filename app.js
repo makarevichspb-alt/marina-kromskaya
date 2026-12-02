@@ -26,9 +26,7 @@
     photoUrl: "./assets/marina-portrait.jpg",
     telegramBotToken: "",
     telegramChatId: "",
-    
-crmSyncTopic: "nashe_marina_843110479_k7m9p3q2"
-
+    crmSyncTopic: "nashe_marina_843110479_k7m9p3q2"
   };
 
   var cfg = Object.assign({}, DEFAULT_CONFIG, window.MARINA_CONFIG || {});
@@ -293,8 +291,8 @@ crmSyncTopic: "nashe_marina_843110479_k7m9p3q2"
     var elStatRate = document.getElementById("calcStatRate");
 
     if (elPrice) elPrice.textContent = formatMln(calcState.priceMln) + " млн ₽";
-    if (elDownPct) elDownPct.textContent = calcState.downPct === 0 ? "0% (Без ПВ)" : calcState.downPct + "%";
-    if (elDownRub) elDownRub.textContent = calcState.downPct === 0 ? "" : "(" + formatRub(downRub) + ")";
+    if (elDownPct) elDownPct.textContent = calcState.downPct + "%";
+    if (elDownRub) elDownRub.textContent = "(" + formatRub(downRub) + ")";
     if (elTerm) elTerm.textContent = pluralYears(calcState.termYears);
     if (elMonthly) elMonthly.textContent = formatRub(monthly) + "/мес";
     if (elNote) {
@@ -322,66 +320,6 @@ crmSyncTopic: "nashe_marina_843110479_k7m9p3q2"
     }
   }
 
-  var PRESET_RATE_OPTIONS = {
-    family: {
-      label: "Ставка по семейной ипотеке:",
-      baseName: "Семейная",
-      rates: [2, 5.5, 6, 7.5, 8, 10, 12]
-    },
-    standard: {
-      label: "Ставка по стандартной ипотеке:",
-      baseName: "Стандартная",
-      rates: [13, 15, 19]
-    }
-  };
-
-  function renderPresetRates(presetKey, activeRate, activeBtn) {
-    var panel = document.getElementById("calcRatesPanel");
-    var labelEl = document.getElementById("calcRatesLabel");
-    var gridEl = document.getElementById("calcRatesGrid");
-    if (!panel || !labelEl || !gridEl) return;
-
-    var opt = PRESET_RATE_OPTIONS[presetKey];
-    if (!opt) {
-      panel.classList.add("hidden");
-      return;
-    }
-
-    panel.classList.remove("hidden");
-    labelEl.textContent = opt.label;
-    gridEl.innerHTML = "";
-
-    opt.rates.forEach(function (rateVal) {
-      var chip = document.createElement("button");
-      chip.type = "button";
-      chip.className = "rate-chip" + (Number(rateVal) === Number(activeRate) ? " is-active" : "");
-      chip.setAttribute("data-rate", String(rateVal));
-      chip.textContent = rateVal + "%";
-
-      chip.addEventListener("click", function () {
-        haptic("light");
-        gridEl.querySelectorAll(".rate-chip").forEach(function (c) {
-          c.classList.remove("is-active");
-        });
-        chip.classList.add("is-active");
-
-        calcState.rate = rateVal;
-        calcState.programName = opt.baseName + " " + rateVal + "%";
-
-        if (activeBtn) {
-          activeBtn.setAttribute("data-rate", String(rateVal));
-          activeBtn.setAttribute("data-name", calcState.programName);
-          var badge = activeBtn.querySelector(".preset-btn__rate");
-          if (badge) badge.textContent = rateVal + "%";
-        }
-
-        recalcMortgage();
-      });
-
-      gridEl.appendChild(chip);
-    });
-  }
-
   function initCalculator() {
     var priceInput = document.getElementById("calcPrice");
     var downInput = document.getElementById("calcDownPct");
@@ -405,15 +343,9 @@ crmSyncTopic: "nashe_marina_843110479_k7m9p3q2"
           updateRangeFill(termInput);
         }
 
-        renderPresetRates(calcState.preset, calcState.rate, btn);
         recalcMortgage();
       });
     });
-
-    var initialActiveBtn = document.querySelector(".preset-btn.is-active");
-    if (initialActiveBtn) {
-      renderPresetRates(calcState.preset, calcState.rate, initialActiveBtn);
-    }
 
     if (priceInput) {
       updateRangeFill(priceInput);
@@ -424,36 +356,11 @@ crmSyncTopic: "nashe_marina_843110479_k7m9p3q2"
       });
     }
 
-    var downChips = document.querySelectorAll(".down-chip");
-    function syncDownChips(pct) {
-      downChips.forEach(function (chip) {
-        var val = parseInt(chip.getAttribute("data-down"), 10);
-        chip.classList.toggle("is-active", val === pct);
-      });
-    }
-
-    downChips.forEach(function (chip) {
-      chip.addEventListener("click", function () {
-        haptic("light");
-        var pct = parseInt(chip.getAttribute("data-down"), 10);
-        if (isNaN(pct)) return;
-        calcState.downPct = pct;
-        if (downInput) {
-          downInput.value = String(pct);
-          updateRangeFill(downInput);
-        }
-        syncDownChips(pct);
-        recalcMortgage();
-      });
-    });
-
     if (downInput) {
       updateRangeFill(downInput);
-      syncDownChips(calcState.downPct);
       downInput.addEventListener("input", function () {
         calcState.downPct = parseInt(downInput.value, 10);
         updateRangeFill(downInput);
-        syncDownChips(calcState.downPct);
         recalcMortgage();
       });
     }
@@ -732,12 +639,15 @@ crmSyncTopic: "nashe_marina_843110479_k7m9p3q2"
       return res.json();
     });
   }
+
   function sendToCrmQueue(leadText) {
     if (!cfg.crmSyncTopic) return Promise.resolve();
     return fetch("https://ntfy.sh/" + encodeURIComponent(cfg.crmSyncTopic), {
       method: "POST",
       body: leadText
-    }).catch(function () {});
+    }).catch(function () {
+      // Non-blocking background sync to Android CRM
+    });
   }
 
   function handleQuizSubmit(event) {
@@ -766,6 +676,8 @@ crmSyncTopic: "nashe_marina_843110479_k7m9p3q2"
 
     haptic("medium");
     var leadText = buildCrmLeadText(name, city, contact);
+
+    // Always mirror lead to instant cloud queue for Marina's Android CRM (zero copy-paste!)
     sendToCrmQueue(leadText);
 
     // Mode A: Telegram Bot API configured in config.js
