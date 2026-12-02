@@ -2119,3 +2119,36 @@ input:-webkit-autofill {
   font-weight: 800;
   box-shadow: 0 4px 14px rgba(244, 196, 83, 0.32);
 }
+/* Down payment quick chips (including "Без ПВ (0%)") */
+.calc-down-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 6px;
+}
+
+.down-chip {
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(244, 196, 83, 0.34);
+  background: #141b29;
+  color: #f5f0e4;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.down-chip:hover {
+  border-color: #f7c959;
+  background: #1c2538;
+  color: #fff6e0;
+}
+
+.down-chip.is-active {
+  background: linear-gradient(135deg, #f6c95b 0%, #c7861b 100%);
+  border-color: #f7c959;
+  color: #130e04;
+  font-weight: 800;
+  box-shadow: 0 4px 14px rgba(244, 196, 83, 0.32);
+}
