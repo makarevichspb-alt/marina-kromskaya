@@ -1972,3 +1972,53 @@ body {
   background: linear-gradient(135deg, rgba(244, 196, 83, 0.26) 0%, rgba(198, 132, 25, 0.16) 100%) !important;
   border-color: #f7c959 !important;
 }
+/* Complete dark-theme legibility sweep for all remaining --emerald text selectors */
+.showcase-price__main,
+.slider-value,
+.calc-direct-link,
+.footer-brand strong,
+.footer-phone,
+.quiz-success h3,
+.quiz-success__title {
+  color: #f7c959 !important;
+}
+
+.option-card.is-selected .option-card__title {
+  color: #ffe8a3 !important;
+}
+
+.chip-btn {
+  background: #141b29 !important;
+  color: #f2ede2 !important;
+  border: 1px solid rgba(244, 196, 83, 0.28) !important;
+}
+
+.chip-btn.is-selected {
+  background: linear-gradient(135deg, #f6c95b 0%, #c7861b 100%) !important;
+  color: #130e04 !important;
+  border-color: #f7c959 !important;
+  font-weight: 800 !important;
+}
+
+.mini-pill.is-selected {
+  background: linear-gradient(135deg, #f6c95b 0%, #c7861b 100%) !important;
+  color: #130e04 !important;
+  border-color: #f7c959 !important;
+}
+
+.remote-trust,
+.quiz-prefill-banner,
+.quiz-banner {
+  background: rgba(244, 196, 83, 0.12) !important;
+  color: #ffebb0 !important;
+  border-color: rgba(244, 196, 83, 0.40) !important;
+}
+
+.btn-text-reset,
+.btn-text-reset:hover {
+  color: #e6d6ac !important;
+}
+
+.footer-links a {
+  color: #f4c453 !important;
+}
