@@ -322,6 +322,66 @@ crmSyncTopic: "nashe_marina_843110479_k7m9p3q2"
     }
   }
 
+  var PRESET_RATE_OPTIONS = {
+    family: {
+      label: "Ставка по семейной ипотеке:",
+      baseName: "Семейная",
+      rates: [2, 5.5, 6, 7.5, 8, 10, 12]
+    },
+    standard: {
+      label: "Ставка по стандартной ипотеке:",
+      baseName: "Стандартная",
+      rates: [13, 15, 19]
+    }
+  };
+
+  function renderPresetRates(presetKey, activeRate, activeBtn) {
+    var panel = document.getElementById("calcRatesPanel");
+    var labelEl = document.getElementById("calcRatesLabel");
+    var gridEl = document.getElementById("calcRatesGrid");
+    if (!panel || !labelEl || !gridEl) return;
+
+    var opt = PRESET_RATE_OPTIONS[presetKey];
+    if (!opt) {
+      panel.classList.add("hidden");
+      return;
+    }
+
+    panel.classList.remove("hidden");
+    labelEl.textContent = opt.label;
+    gridEl.innerHTML = "";
+
+    opt.rates.forEach(function (rateVal) {
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "rate-chip" + (Number(rateVal) === Number(activeRate) ? " is-active" : "");
+      chip.setAttribute("data-rate", String(rateVal));
+      chip.textContent = rateVal + "%";
+
+      chip.addEventListener("click", function () {
+        haptic("light");
+        gridEl.querySelectorAll(".rate-chip").forEach(function (c) {
+          c.classList.remove("is-active");
+        });
+        chip.classList.add("is-active");
+
+        calcState.rate = rateVal;
+        calcState.programName = opt.baseName + " " + rateVal + "%";
+
+        if (activeBtn) {
+          activeBtn.setAttribute("data-rate", String(rateVal));
+          activeBtn.setAttribute("data-name", calcState.programName);
+          var badge = activeBtn.querySelector(".preset-btn__rate");
+          if (badge) badge.textContent = rateVal + "%";
+        }
+
+        recalcMortgage();
+      });
+
+      gridEl.appendChild(chip);
+    });
+  }
+
   function initCalculator() {
     var priceInput = document.getElementById("calcPrice");
     var downInput = document.getElementById("calcDownPct");
@@ -345,9 +405,15 @@ crmSyncTopic: "nashe_marina_843110479_k7m9p3q2"
           updateRangeFill(termInput);
         }
 
+        renderPresetRates(calcState.preset, calcState.rate, btn);
         recalcMortgage();
       });
     });
+
+    var initialActiveBtn = document.querySelector(".preset-btn.is-active");
+    if (initialActiveBtn) {
+      renderPresetRates(calcState.preset, calcState.rate, initialActiveBtn);
+    }
 
     if (priceInput) {
       updateRangeFill(priceInput);
