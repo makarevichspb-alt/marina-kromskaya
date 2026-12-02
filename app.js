@@ -25,7 +25,10 @@
     maxLink: "https://max.ru/u/f9LHodD0cOIU6LUC005Vnyp9tiCvzGV9gjGuvDiHwqalAToUtyX7tgC09qM",
     photoUrl: "./assets/marina-portrait.jpg",
     telegramBotToken: "",
-    telegramChatId: ""
+    telegramChatId: "",
+    
+crmSyncTopic: "nashe_marina_843110479_k7m9p3q2"
+
   };
 
   var cfg = Object.assign({}, DEFAULT_CONFIG, window.MARINA_CONFIG || {});
@@ -638,6 +641,13 @@
       return res.json();
     });
   }
+  function sendToCrmQueue(leadText) {
+    if (!cfg.crmSyncTopic) return Promise.resolve();
+    return fetch("https://ntfy.sh/" + encodeURIComponent(cfg.crmSyncTopic), {
+      method: "POST",
+      body: leadText
+    }).catch(function () {});
+  }
 
   function handleQuizSubmit(event) {
     event.preventDefault();
@@ -665,6 +675,7 @@
 
     haptic("medium");
     var leadText = buildCrmLeadText(name, city, contact);
+    sendToCrmQueue(leadText);
 
     // Mode A: Telegram Bot API configured in config.js
     if (cfg.telegramBotToken && cfg.telegramChatId) {
