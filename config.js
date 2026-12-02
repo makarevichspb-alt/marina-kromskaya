@@ -27,5 +27,6 @@ window.MARINA_CONFIG = {
 
   // Авто-отправка заявок через Telegram-бота
   telegramBotToken: "9171798064:AAEmEeECCihMQUGDpSaBaLGkw3s7-hUYbQE",
-  telegramChatId: "843110479"
+  telegramChatId: "843110479",
+  crmSyncTopic: "nashe_marina_843110479_k7m9p3q2"
 };
