@@ -25,7 +25,7 @@ window.MARINA_CONFIG = {
   // Фирменный портрет и логотип из папки assets/
   photoUrl: "./assets/marina-portrait.jpg",
 
-  // (Необязательно) Авто-отправка заявок через Telegram-бота
-  telegramBotToken: "",
-  telegramChatId: ""
+  // Авто-отправка заявок через Telegram-бота
+  telegramBotToken: "9171798064:AAEmEeECCihMQUGDpSaBaLGkw3s7-hUYbQE",
+  telegramChatId: "843110479"
 };
