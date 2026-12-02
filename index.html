@@ -21,7 +21,7 @@
   <!-- Telegram Mini App SDK (safe no-op in regular browsers) -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
-  <link rel="stylesheet" href="./styles.css?v=20261202-5" />
+  <link rel="stylesheet" href="./styles.css?v=20261202-6" />
 </head>
 <body>
   <div class="page-backdrop" aria-hidden="true"></div>
@@ -428,10 +428,16 @@
               <span class="slider-subval" id="calcDownRubDisplay">(1 700 000 ₽)</span>
             </strong>
           </div>
-          <input type="range" id="calcDownPct" min="15" max="70" step="1" value="20" />
+          <input type="range" id="calcDownPct" min="0" max="70" step="1" value="20" />
           <div class="slider-bounds">
-            <span>15%</span>
+            <span>0% (Без ПВ)</span>
             <span>70%</span>
+          </div>
+          <div class="calc-down-chips" id="calcDownChips" role="radiogroup" aria-label="Быстрый выбор первого взноса">
+            <button type="button" class="down-chip" data-down="0">Без ПВ (0%)</button>
+            <button type="button" class="down-chip" data-down="15">15%</button>
+            <button type="button" class="down-chip is-active" data-down="20">20%</button>
+            <button type="button" class="down-chip" data-down="30">30%</button>
           </div>
         </div>
 
@@ -580,6 +586,7 @@
             <div class="sub-question">
               <span class="sub-question__label">Первый взнос</span>
               <div class="chip-grid chip-grid--compact">
+                <button type="button" class="chip-btn" data-field="downPayment" data-value="Без ПВ (0%)">Без ПВ (0%)</button>
                 <button type="button" class="chip-btn" data-field="downPayment" data-value="15–20%">15–20%</button>
                 <button type="button" class="chip-btn" data-field="downPayment" data-value="20–30%">20–30%</button>
                 <button type="button" class="chip-btn" data-field="downPayment" data-value="30–50%">30–50%</button>
@@ -746,6 +753,6 @@
 
   <!-- Config must load before app.js -->
   <script src="./config.js"></script>
-  <script src="./app.js?v=20261202-5"></script>
+  <script src="./app.js?v=20261202-6"></script>
 </body>
 </html>
