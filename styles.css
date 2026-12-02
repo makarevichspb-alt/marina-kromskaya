@@ -1909,3 +1909,66 @@ body {
   color: #e8e2d5 !important;
   border: 1px solid rgba(255, 255, 255, 0.16);
 }
+/* High-contrast crimson-amber accent for "Важно:" warning callout */
+.warning-callout {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.16) 0%, rgba(244, 196, 83, 0.10) 100%);
+  border: 1px solid rgba(255, 107, 91, 0.55);
+  border-left: 4px solid #ff5a5f;
+  box-shadow: 0 8px 24px rgba(239, 68, 68, 0.16);
+}
+.warning-callout__icon { color: #ff6b6b; }
+.warning-callout__text { color: #fff6e8; }
+.warning-callout__text strong { color: #ff7a6b; font-weight: 800; letter-spacing: 0.02em; }
+
+.showcase-badge {
+  background: rgba(244, 196, 83, 0.20) !important;
+  color: #ffe8a3 !important;
+  border: 1px solid rgba(244, 196, 83, 0.45);
+}
+.showcase-tag {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #e8e2d5 !important;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.mini-pill {
+  background: rgba(244, 196, 83, 0.14) !important;
+  color: #ffeab3 !important;
+  border: 1px solid rgba(244, 196, 83, 0.38) !important;
+}
+.mini-pill:hover, .mini-pill.is-active {
+  background: linear-gradient(135deg, #f6c95b 0%, #c7861b 100%) !important;
+  color: #130e04 !important;
+}
+.quiz-success__title, #successTitle { color: #f7c959 !important; }
+
+.text-input, input[type="text"], input[type="tel"], input[type="email"] {
+  background: #161d2b !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #f7c959 !important;
+  border: 1.5px solid rgba(244, 196, 83, 0.45) !important;
+}
+.text-input:focus, input[type="text"]:focus, input[type="tel"]:focus, input[type="email"]:focus {
+  background: #1c2436 !important;
+  border-color: #f7c959 !important;
+  box-shadow: 0 0 0 3px rgba(247, 201, 89, 0.22) !important;
+  outline: none !important;
+}
+.text-input::placeholder, input::placeholder {
+  color: #a8a296 !important;
+  -webkit-text-fill-color: #a8a296 !important;
+  opacity: 1 !important;
+}
+.input-label, .quiz-question { color: #fff6e0 !important; }
+.option-card {
+  background: #121826 !important;
+  border-color: rgba(244, 196, 83, 0.28) !important;
+  color: #f6f3ec !important;
+}
+.option-card__title { color: #ffffff !important; }
+.option-card__sub { color: #c2bbb0 !important; }
+.option-card.is-selected {
+  background: linear-gradient(135deg, rgba(244, 196, 83, 0.26) 0%, rgba(198, 132, 25, 0.16) 100%) !important;
+  border-color: #f7c959 !important;
+}
