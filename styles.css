@@ -2022,3 +2022,51 @@ body {
 .footer-links a {
   color: #f4c453 !important;
 }
+/* Final fixes: office-trust-strip, quiz-context-banner ("Расчёт прикреплён"), hover states, range track, autofill */
+.office-trust-strip,
+.quiz-context-banner {
+  background: rgba(244, 196, 83, 0.14) !important;
+  color: #ffebb0 !important;
+  border-color: rgba(244, 196, 83, 0.42) !important;
+}
+
+.office-trust-strip .icon,
+.quiz-context-banner__clear {
+  color: #f7c959 !important;
+}
+
+.option-card:hover {
+  background: #1a2234 !important;
+  border-color: #f7c959 !important;
+}
+
+.quick-nav__item:hover {
+  background: rgba(244, 196, 83, 0.18) !important;
+  color: #fff6e0 !important;
+  border-color: #f7c959 !important;
+}
+
+.success-title {
+  color: #f7c959 !important;
+}
+
+input[type="range"] {
+  background: linear-gradient(
+    90deg,
+    #f4c453 0%,
+    #f4c453 var(--fill, 30%),
+    #252f44 var(--fill, 30%),
+    #252f44 100%
+  ) !important;
+}
+
+.quiz-progress__fill {
+  background: linear-gradient(90deg, #c7861b 0%, #f7c959 100%) !important;
+}
+
+.text-input:-webkit-autofill,
+input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #161d2b inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #f7c959 !important;
+}
