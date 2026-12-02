@@ -21,7 +21,7 @@
   <!-- Telegram Mini App SDK (safe no-op in regular browsers) -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
-  <link rel="stylesheet" href="./styles.css?v=20261202-4" />
+  <link rel="stylesheet" href="./styles.css?v=20261202-5" />
 </head>
 <body>
   <div class="page-backdrop" aria-hidden="true"></div>
@@ -369,26 +369,42 @@
         <span class="section-eyebrow">Интерактивный расчёт</span>
         <h2 class="section-title">Калькулятор ипотеки и рассрочки</h2>
       </div>
-
       <!-- Program Presets -->
       <div class="calc-presets" role="radiogroup" aria-label="Программа покупки">
-        <button type="button" class="preset-btn is-active" data-preset="family" data-rate="6" data-name="Семейная 6%" data-default-term="20">
+        <button type="button" class="preset-btn is-active" data-preset="family" data-rate="6" data-base-name="Семейная" data-name="Семейная 6%" data-default-term="20">
           <span class="preset-btn__name">Семейная</span>
           <span class="preset-btn__rate">6%</span>
         </button>
-        <button type="button" class="preset-btn" data-preset="it" data-rate="6" data-name="IT-ипотека 6%" data-default-term="20">
+        <button type="button" class="preset-btn" data-preset="it" data-rate="6" data-base-name="IT-ипотека" data-name="IT-ипотека 6%" data-default-term="20">
           <span class="preset-btn__name">IT-ипотека</span>
           <span class="preset-btn__rate">6%</span>
         </button>
-        <button type="button" class="preset-btn" data-preset="standard" data-rate="19.5" data-name="Стандартная 19.5%" data-default-term="20">
+        <button type="button" class="preset-btn" data-preset="standard" data-rate="19" data-base-name="Стандартная" data-name="Стандартная 19%" data-default-term="20">
           <span class="preset-btn__name">Стандартная</span>
-          <span class="preset-btn__rate">19.5%</span>
+          <span class="preset-btn__rate">19%</span>
         </button>
-        <button type="button" class="preset-btn" data-preset="installment" data-rate="0" data-name="Рассрочка 0%" data-default-term="3">
+
+        
+<button type="button" class="preset-btn" data-preset="installment" data-rate="0" data-base-name="Рассрочка" data-name="Рассрочка 0%" data-default-term="3">
           <span class="preset-btn__name">Рассрочка</span>
           <span class="preset-btn__rate">0%</span>
         </button>
       </div>
+
+      <!-- Rate Selector Chips for Family & Standard Mortgages -->
+      <div class="calc-rates-panel" id="calcRatesPanel">
+        <span class="calc-rates-panel__label" id="calcRatesLabel">Ставка по семейной ипотеке:</span>
+        <div class="calc-rates-grid" id="calcRatesGrid" role="radiogroup" aria-label="Выбор процентной ставки">
+          <button type="button" class="rate-chip" data-rate="2">2%</button>
+          <button type="button" class="rate-chip" data-rate="5.5">5.5%</button>
+          <button type="button" class="rate-chip is-active" data-rate="6">6%</button>
+          <button type="button" class="rate-chip" data-rate="7.5">7.5%</button>
+          <button type="button" class="rate-chip" data-rate="8">8%</button>
+          <button type="button" class="rate-chip" data-rate="10">10%</button>
+          <button type="button" class="rate-chip" data-rate="12">12%</button>
+        </div>
+      </div>
+    
 
       <!-- Sliders -->
       <div class="calc-controls">
@@ -730,6 +746,6 @@
 
   <!-- Config must load before app.js -->
   <script src="./config.js"></script>
-  <script src="./app.js"></script>
+  <script src="./app.js?v=20261202-5"></script>
 </body>
 </html>
