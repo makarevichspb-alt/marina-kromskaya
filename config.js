@@ -23,7 +23,7 @@ window.MARINA_CONFIG = {
   maxLink: "https://max.ru/u/f9LHodD0cOIU6LUC005Vnyp9tiCvzGV9gjGuvDiHwqalAToUtyX7tgC09qM",
 
   // Фирменный портрет и логотип из папки assets/
-  photoUrl: "./assets/marina-portrait.jpg",
+  photoUrl: "./assets/marina-portrait.jpg?v=20261203",
 
   // ЗАЩИЩЁННЫЙ РЕЖИМ (Cloudflare Worker): токен бота и ntfy.sh скрыты в секретах Cloudflare.
   leadProxyUrl: "https://marina-lead-proxy.makarevichspb.workers.dev",
