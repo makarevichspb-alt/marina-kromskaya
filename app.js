@@ -245,12 +245,23 @@
     programName: "Семейная 6%",
     rate: 6,
     priceMln: 8.5,
+    priceRub: 8500000,
     downPct: 20,
+    downMode: "pct",
     termYears: 20,
     monthlyRub: 0,
-    downRub: 0,
+    downRub: 1700000,
     loanRub: 0
   };
+
+  function formatNumberSpaces(num) {
+    return String(Math.round(num || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  }
+
+  function parseDigitsOnly(str) {
+    var digits = String(str || "").replace(/[^\d]/g, "");
+    return digits ? parseInt(digits, 10) : 0;
+  }
 
   function updateRangeFill(input) {
     if (!input) return;
@@ -258,12 +269,23 @@
     var max = parseFloat(input.max) || 100;
     var val = parseFloat(input.value) || 0;
     var pct = ((val - min) / (max - min)) * 100;
+    pct = Math.max(0, Math.min(100, pct));
     input.style.setProperty("--fill", pct.toFixed(1) + "%");
   }
 
   function recalcMortgage() {
-    var priceRub = calcState.priceMln * 1000000;
-    var downRub = Math.round(priceRub * (calcState.downPct / 100));
+    var priceRub = Math.max(0, Math.round(calcState.priceRub || calcState.priceMln * 1000000));
+    calcState.priceRub = priceRub;
+    calcState.priceMln = priceRub / 1000000;
+
+    var downRub;
+    if (calcState.downMode === "rub") {
+      downRub = Math.min(priceRub, Math.max(0, Math.round(calcState.downRub || 0)));
+      calcState.downPct = priceRub > 0 ? Math.round((downRub / priceRub) * 100) : 0;
+    } else {
+      downRub = Math.round(priceRub * (calcState.downPct / 100));
+    }
+
     var loanRub = Math.max(0, priceRub - downRub);
     var months = calcState.termYears * 12;
 
@@ -293,11 +315,29 @@
     var elStatLoan = document.getElementById("calcStatLoan");
     var elStatRate = document.getElementById("calcStatRate");
 
-    if (elPrice) elPrice.textContent = formatMln(calcState.priceMln) + " млн ₽";
+    var elPriceManual = document.getElementById("calcPriceManual");
+    var elDownManual = document.getElementById("calcDownRubManual");
+    var elTermManual = document.getElementById("calcTermManual");
+
+    if (elPrice) {
+      elPrice.textContent = priceRub >= 1000000
+        ? formatMln(calcState.priceMln) + " млн ₽"
+        : formatRub(priceRub);
+    }
     if (elDownPct) elDownPct.textContent = calcState.downPct === 0 ? "0% (Без ПВ)" : calcState.downPct + "%";
-    if (elDownRub) elDownRub.textContent = calcState.downPct === 0 ? "" : "(" + formatRub(downRub) + ")";
+    if (elDownRub) elDownRub.textContent = downRub === 0 ? "" : "(" + formatRub(downRub) + ")";
     if (elTerm) elTerm.textContent = pluralYears(calcState.termYears);
     if (elMonthly) elMonthly.textContent = formatRub(monthly) + "/мес";
+
+    if (elPriceManual && document.activeElement !== elPriceManual) {
+      elPriceManual.value = formatNumberSpaces(priceRub);
+    }
+    if (elDownManual && document.activeElement !== elDownManual) {
+      elDownManual.value = formatNumberSpaces(downRub);
+    }
+    if (elTermManual && document.activeElement !== elTermManual) {
+      elTermManual.value = String(calcState.termYears);
+    }
     if (elNote) {
       elNote.textContent =
         calcState.rate === 0
@@ -416,11 +456,39 @@
       renderPresetRates(calcState.preset, calcState.rate, initialActiveBtn);
     }
 
+    var priceManual = document.getElementById("calcPriceManual");
+    var downManual = document.getElementById("calcDownRubManual");
+    var termManual = document.getElementById("calcTermManual");
+
     if (priceInput) {
       updateRangeFill(priceInput);
       priceInput.addEventListener("input", function () {
         calcState.priceMln = parseFloat(priceInput.value);
+        calcState.priceRub = Math.round(calcState.priceMln * 1000000);
         updateRangeFill(priceInput);
+        recalcMortgage();
+      });
+    }
+
+    if (priceManual) {
+      priceManual.addEventListener("input", function () {
+        var rub = parseDigitsOnly(priceManual.value);
+        if (rub > 500000000) rub = 500000000;
+        calcState.priceRub = rub;
+        calcState.priceMln = rub / 1000000;
+        if (priceInput) {
+          var clampedMln = Math.max(parseFloat(priceInput.min) || 4, Math.min(parseFloat(priceInput.max) || 30, calcState.priceMln));
+          priceInput.value = String(clampedMln);
+          updateRangeFill(priceInput);
+        }
+        recalcMortgage();
+      });
+      priceManual.addEventListener("blur", function () {
+        if (!calcState.priceRub || calcState.priceRub < 500000) {
+          calcState.priceRub = 500000;
+          calcState.priceMln = 0.5;
+        }
+        priceManual.value = formatNumberSpaces(calcState.priceRub);
         recalcMortgage();
       });
     }
@@ -438,6 +506,7 @@
         haptic("light");
         var pct = parseInt(chip.getAttribute("data-down"), 10);
         if (isNaN(pct)) return;
+        calcState.downMode = "pct";
         calcState.downPct = pct;
         if (downInput) {
           downInput.value = String(pct);
@@ -452,9 +521,32 @@
       updateRangeFill(downInput);
       syncDownChips(calcState.downPct);
       downInput.addEventListener("input", function () {
+        calcState.downMode = "pct";
         calcState.downPct = parseInt(downInput.value, 10);
         updateRangeFill(downInput);
         syncDownChips(calcState.downPct);
+        recalcMortgage();
+      });
+    }
+
+    if (downManual) {
+      downManual.addEventListener("input", function () {
+        var rub = parseDigitsOnly(downManual.value);
+        if (rub > calcState.priceRub) rub = calcState.priceRub;
+        calcState.downMode = "rub";
+        calcState.downRub = rub;
+        var pct = calcState.priceRub > 0 ? Math.round((rub / calcState.priceRub) * 100) : 0;
+        calcState.downPct = pct;
+        if (downInput) {
+          var clampedPct = Math.max(0, Math.min(parseInt(downInput.max, 10) || 70, pct));
+          downInput.value = String(clampedPct);
+          updateRangeFill(downInput);
+        }
+        syncDownChips(pct);
+        recalcMortgage();
+      });
+      downManual.addEventListener("blur", function () {
+        downManual.value = formatNumberSpaces(calcState.downRub);
         recalcMortgage();
       });
     }
@@ -464,6 +556,33 @@
       termInput.addEventListener("input", function () {
         calcState.termYears = parseInt(termInput.value, 10);
         updateRangeFill(termInput);
+        recalcMortgage();
+      });
+    }
+
+    if (termManual) {
+      termManual.addEventListener("input", function () {
+        var yrs = parseDigitsOnly(termManual.value);
+        if (yrs > 30) yrs = 30;
+        if (yrs >= 1) {
+          calcState.termYears = yrs;
+          if (termInput) {
+            termInput.value = String(yrs);
+            updateRangeFill(termInput);
+          }
+          recalcMortgage();
+        }
+      });
+      termManual.addEventListener("blur", function () {
+        var yrs = parseDigitsOnly(termManual.value);
+        if (yrs < 1) yrs = 1;
+        if (yrs > 30) yrs = 30;
+        calcState.termYears = yrs;
+        termManual.value = String(yrs);
+        if (termInput) {
+          termInput.value = String(yrs);
+          updateRangeFill(termInput);
+        }
         recalcMortgage();
       });
     }
@@ -969,6 +1088,112 @@
   // 6. HERO CTA & SHOWCASE BINDINGS
   // --------------------------------------------------------------------------
 
+  function bindShowcaseCards() {
+    var showcaseCards = document.querySelectorAll("[data-showcase]");
+    showcaseCards.forEach(function (card) {
+      if (card.getAttribute("data-bound") === "1") return;
+      card.setAttribute("data-bound", "1");
+      card.addEventListener("click", function () {
+        haptic("light");
+        applyShowcaseToQuiz(card);
+      });
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderShowcaseItems(items, updatedAt, sourceName) {
+    var grid = document.getElementById("showcaseGrid");
+    if (!grid || !Array.isArray(items) || items.length === 0) return;
+
+    grid.innerHTML = items
+      .slice(0, 3)
+      .map(function (item) {
+        return (
+          '<button type="button" class="showcase-card" data-showcase' +
+          ' data-budget="' + escapeHtml(item.budgetRange || "6–8") + '"' +
+          ' data-budget-exact="' + escapeHtml(item.budgetExact || "7.5") + '"' +
+          ' data-rooms="' + escapeHtml(item.rooms || "1к") + '"' +
+          ' data-goal="' + escapeHtml(item.goal || "Для себя") + '"' +
+          ' data-label="' + escapeHtml(item.label || item.title) + '">' +
+          '<div class="showcase-card__top">' +
+          '<span class="showcase-badge">' + escapeHtml(item.badge) + "</span>" +
+          '<span class="showcase-tag">' + escapeHtml(item.tag) + "</span>" +
+          "</div>" +
+          '<h3 class="showcase-card__title">' + escapeHtml(item.title) + "</h3>" +
+          '<p class="showcase-card__meta">' + escapeHtml(item.meta) + "</p>" +
+          '<div class="showcase-card__footer">' +
+          '<div class="showcase-price">' +
+          '<span class="showcase-price__main">' + escapeHtml(item.monthlyText) + "</span>" +
+          '<span class="showcase-price__sub">' + escapeHtml(item.budgetSubText) + "</span>" +
+          "</div>" +
+          '<span class="showcase-action">Подобрать →</span>' +
+          "</div>" +
+          "</button>"
+        );
+      })
+      .join("");
+
+    bindShowcaseCards();
+
+    var noteEl = document.getElementById("showcaseUpdatedNote");
+    if (noteEl && updatedAt) {
+      var parts = String(updatedAt).split("-");
+      var ruDate = parts.length === 3 ? parts[2] + "." + parts[1] + "." + parts[0] : updatedAt;
+      noteEl.textContent =
+        "Актуально на " + ruDate + " • " + (sourceName || "реестр Наш.Дом.РФ") + " (обновляется раз в 2 дня)";
+    }
+  }
+
+  function loadLiveShowcase() {
+    if (!cfg.leadProxyUrl || !cfg.leadProxyUrl.trim()) return;
+    var regions = String(cfg.showcaseRegions || "78,47").trim();
+    var slot = Math.floor(Date.now() / (2 * 24 * 60 * 60 * 1000));
+    var cacheKey = "na_showcase_v1_" + regions + "_" + slot;
+
+    try {
+      var cachedRaw = localStorage.getItem(cacheKey);
+      if (cachedRaw) {
+        var cached = JSON.parse(cachedRaw);
+        if (cached && cached.ok && Array.isArray(cached.items) && cached.items.length >= 3) {
+          renderShowcaseItems(cached.items, cached.updatedAt, cached.source);
+          return;
+        }
+      }
+    } catch (e) {
+      // Ignore storage errors
+    }
+
+    var isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+    var base = isLocal ? "" : cfg.leadProxyUrl.trim().replace(/\/+$/, "");
+    var endpoint = base + "/showcase?regions=" + encodeURIComponent(regions);
+
+    fetch(endpoint, { method: "GET" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (data && data.ok && Array.isArray(data.items) && data.items.length >= 3) {
+          renderShowcaseItems(data.items, data.updatedAt, data.source);
+          try {
+            localStorage.setItem(cacheKey, JSON.stringify(data));
+          } catch (e) {
+            // Ignore quota errors
+          }
+        }
+      })
+      .catch(function () {
+        // Silently keep built-in showcase cards as fallback
+      });
+  }
+
   function initHeroAndShowcase() {
     var heroQuizBtn = document.getElementById("btnHeroQuiz");
     if (heroQuizBtn) {
@@ -979,13 +1204,8 @@
       });
     }
 
-    var showcaseCards = document.querySelectorAll("[data-showcase]");
-    showcaseCards.forEach(function (card) {
-      card.addEventListener("click", function () {
-        haptic("light");
-        applyShowcaseToQuiz(card);
-      });
-    });
+    bindShowcaseCards();
+    loadLiveShowcase();
   }
 
   // --------------------------------------------------------------------------

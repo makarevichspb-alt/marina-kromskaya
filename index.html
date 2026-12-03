@@ -21,7 +21,7 @@
   <!-- Telegram Mini App SDK (safe no-op in regular browsers) -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
-  <link rel="stylesheet" href="./styles.css?v=20261202-6" />
+  <link rel="stylesheet" href="./styles.css?v=20261203-4" />
 </head>
 <body>
   <div class="page-backdrop" aria-hidden="true"></div>
@@ -77,8 +77,8 @@
 
       <div class="hero-metrics" aria-label="Ключевые преимущества">
         <div class="metric-item">
-          <span class="metric-value">0 ₽</span>
-          <span class="metric-label">Комиссия</span>
+          <span class="metric-value">Кэшбэк</span>
+          <span class="metric-label">За рекомендацию</span>
         </div>
         <div class="metric-divider" aria-hidden="true"></div>
         <div class="metric-item">
@@ -222,9 +222,10 @@
         <p class="section-desc">
           Нажмите на любой вариант — я подставлю этот бюджет в квиз и пришлю вам актуальные планировки и расчёты.
         </p>
+        <p class="showcase-updated" id="showcaseUpdatedNote">Подборка обновляется каждые 2 дня по данным реестра новостроек</p>
       </div>
 
-      <div class="showcase-grid">
+      <div class="showcase-grid" id="showcaseGrid">
         <button
           type="button"
           class="showcase-card"
@@ -404,12 +405,24 @@
         </div>
       </div>
 
-      <!-- Sliders -->
+      <!-- Sliders & Manual Inputs -->
       <div class="calc-controls">
         <div class="slider-group">
           <div class="slider-header">
-            <label for="calcPrice">Стоимость квартиры</label>
+            <label for="calcPriceManual">Стоимость квартиры</label>
             <strong class="slider-value" id="calcPriceDisplay">8.5 млн ₽</strong>
+          </div>
+          <div class="calc-manual-field">
+            <input
+              type="text"
+              inputmode="numeric"
+              id="calcPriceManual"
+              class="calc-manual-input"
+              value="8 500 000"
+              placeholder="Например, 8 500 000"
+              aria-label="Стоимость квартиры в рублях"
+            />
+            <span class="calc-manual-unit">₽</span>
           </div>
           <input type="range" id="calcPrice" min="4" max="30" step="0.1" value="8.5" />
           <div class="slider-bounds">
@@ -420,11 +433,23 @@
 
         <div class="slider-group">
           <div class="slider-header">
-            <label for="calcDownPct">Первоначальный взнос</label>
+            <label for="calcDownRubManual">Первоначальный взнос</label>
             <strong class="slider-value">
               <span id="calcDownPctDisplay">20%</span>
               <span class="slider-subval" id="calcDownRubDisplay">(1 700 000 ₽)</span>
             </strong>
+          </div>
+          <div class="calc-manual-field">
+            <input
+              type="text"
+              inputmode="numeric"
+              id="calcDownRubManual"
+              class="calc-manual-input"
+              value="1 700 000"
+              placeholder="Например, 1 700 000"
+              aria-label="Первоначальный взнос в рублях"
+            />
+            <span class="calc-manual-unit">₽</span>
           </div>
           <input type="range" id="calcDownPct" min="0" max="70" step="1" value="20" />
           <div class="slider-bounds">
@@ -441,8 +466,20 @@
 
         <div class="slider-group">
           <div class="slider-header">
-            <label for="calcTerm">Срок выплаты</label>
+            <label for="calcTermManual">Срок выплаты</label>
             <strong class="slider-value" id="calcTermDisplay">20 лет</strong>
+          </div>
+          <div class="calc-manual-field calc-manual-field--short">
+            <input
+              type="text"
+              inputmode="numeric"
+              id="calcTermManual"
+              class="calc-manual-input"
+              value="20"
+              placeholder="20"
+              aria-label="Срок выплаты в годах"
+            />
+            <span class="calc-manual-unit">лет</span>
           </div>
           <input type="range" id="calcTerm" min="1" max="30" step="1" value="20" />
           <div class="slider-bounds">
@@ -750,7 +787,7 @@
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Config must load before app.js -->
-  <script src="./config.js?v=20261203-1"></script>
-  <script src="./app.js?v=20261203-1"></script>
+  <script src="./config.js?v=20261203-4"></script>
+  <script src="./app.js?v=20261203-4"></script>
 </body>
 </html>

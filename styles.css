@@ -1927,3 +1927,288 @@ body {
 #successTitle {
   color: #f7c959 !important;
 }
+
+/* High-contrast form inputs, labels, option cards & quiz text on dark background */
+.text-input,
+input[type="text"],
+input[type="tel"],
+input[type="email"] {
+  background: #161d2b !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #f7c959 !important;
+  border: 1.5px solid rgba(244, 196, 83, 0.45) !important;
+}
+
+.text-input:focus,
+input[type="text"]:focus,
+input[type="tel"]:focus,
+input[type="email"]:focus {
+  background: #1c2436 !important;
+  border-color: #f7c959 !important;
+  box-shadow: 0 0 0 3px rgba(247, 201, 89, 0.22) !important;
+  outline: none !important;
+}
+
+.text-input::placeholder,
+input::placeholder {
+  color: #a8a296 !important;
+  -webkit-text-fill-color: #a8a296 !important;
+  opacity: 1 !important;
+}
+
+.input-label,
+.quiz-question {
+  color: #fff6e0 !important;
+}
+
+.option-card {
+  background: #121826 !important;
+  border-color: rgba(244, 196, 83, 0.28) !important;
+  color: #f6f3ec !important;
+}
+
+.option-card__title {
+  color: #ffffff !important;
+}
+
+.option-card__sub {
+  color: #c2bbb0 !important;
+}
+
+.option-card.is-selected {
+  background: linear-gradient(135deg, rgba(244, 196, 83, 0.26) 0%, rgba(198, 132, 25, 0.16) 100%) !important;
+  border-color: #f7c959 !important;
+}
+
+/* Complete dark-theme legibility sweep for all remaining --emerald text selectors */
+.showcase-price__main,
+.slider-value,
+.calc-direct-link,
+.footer-brand strong,
+.footer-phone,
+.quiz-success h3,
+.quiz-success__title {
+  color: #f7c959 !important;
+}
+
+.option-card.is-selected .option-card__title {
+  color: #ffe8a3 !important;
+}
+
+.chip-btn {
+  background: #141b29 !important;
+  color: #f2ede2 !important;
+  border: 1px solid rgba(244, 196, 83, 0.28) !important;
+}
+
+.chip-btn.is-selected {
+  background: linear-gradient(135deg, #f6c95b 0%, #c7861b 100%) !important;
+  color: #130e04 !important;
+  border-color: #f7c959 !important;
+  font-weight: 800 !important;
+}
+
+.mini-pill.is-selected {
+  background: linear-gradient(135deg, #f6c95b 0%, #c7861b 100%) !important;
+  color: #130e04 !important;
+  border-color: #f7c959 !important;
+}
+
+.remote-trust,
+.office-trust-strip,
+.quiz-prefill-banner,
+.quiz-context-banner,
+.quiz-banner {
+  background: rgba(244, 196, 83, 0.14) !important;
+  color: #ffebb0 !important;
+  border-color: rgba(244, 196, 83, 0.42) !important;
+}
+
+.office-trust-strip .icon,
+.quiz-context-banner__clear {
+  color: #f7c959 !important;
+}
+
+.option-card:hover {
+  background: #1a2234 !important;
+  border-color: #f7c959 !important;
+}
+
+.quick-nav__item:hover {
+  background: rgba(244, 196, 83, 0.18) !important;
+  color: #fff6e0 !important;
+  border-color: #f7c959 !important;
+}
+
+.success-title {
+  color: #f7c959 !important;
+}
+
+input[type="range"] {
+  background: linear-gradient(
+    90deg,
+    #f4c453 0%,
+    #f4c453 var(--fill, 30%),
+    #252f44 var(--fill, 30%),
+    #252f44 100%
+  ) !important;
+}
+
+.quiz-progress__fill {
+  background: linear-gradient(90deg, #c7861b 0%, #f7c959 100%) !important;
+}
+
+.text-input:-webkit-autofill,
+input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #161d2b inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #f7c959 !important;
+}
+
+.btn-text-reset,
+.btn-text-reset:hover {
+  color: #e6d6ac !important;
+}
+
+.footer-links a {
+  color: #f4c453 !important;
+}
+
+/* Rate selector chips under Mortgage Calculator presets */
+.calc-rates-panel {
+  margin: -6px 0 18px;
+  padding: 12px 12px 13px;
+  border-radius: var(--radius-md);
+  background: rgba(244, 196, 83, 0.08);
+  border: 1px solid rgba(244, 196, 83, 0.28);
+}
+
+.calc-rates-panel__label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffe8a3;
+  margin-bottom: 9px;
+}
+
+.calc-rates-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.rate-chip {
+  min-width: 54px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(244, 196, 83, 0.34);
+  background: #141b29;
+  color: #f5f0e4;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.rate-chip:hover {
+  border-color: #f7c959;
+  background: #1c2538;
+  color: #fff6e0;
+}
+
+.rate-chip.is-active {
+  background: linear-gradient(135deg, #f6c95b 0%, #c7861b 100%);
+  border-color: #f7c959;
+  color: #130e04;
+  font-weight: 800;
+  box-shadow: 0 4px 14px rgba(244, 196, 83, 0.32);
+}
+
+/* Down payment quick chips (including "Без ПВ (0%)") */
+.calc-down-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 6px;
+}
+
+.down-chip {
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(244, 196, 83, 0.34);
+  background: #141b29;
+  color: #f5f0e4;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.down-chip:hover {
+  border-color: #f7c959;
+  background: #1c2538;
+  color: #fff6e0;
+}
+
+.down-chip.is-active {
+  background: linear-gradient(135deg, #f6c95b 0%, #c7861b 100%);
+  border-color: #f7c959;
+  color: #130e04;
+  font-weight: 800;
+  box-shadow: 0 4px 14px rgba(244, 196, 83, 0.32);
+}
+
+/* Manual numeric input boxes in Mortgage Calculator */
+.calc-manual-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.calc-manual-field--short {
+  max-width: 150px;
+}
+
+.calc-manual-input {
+  width: 100%;
+  padding: 10px 42px 10px 14px;
+  border-radius: 11px;
+  border: 1px solid rgba(244, 196, 83, 0.34);
+  background: #141b29;
+  color: #fff6e0;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.calc-manual-input::placeholder {
+  color: rgba(203, 196, 182, 0.45);
+  font-weight: 500;
+}
+
+.calc-manual-input:focus {
+  border-color: #f7c959;
+  background: #192235;
+  box-shadow: 0 0 0 3px rgba(244, 196, 83, 0.18);
+}
+
+.calc-manual-unit {
+  position: absolute;
+  right: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #f7c959;
+  pointer-events: none;
+}
+
+.showcase-updated {
+  margin: 8px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(247, 201, 89, 0.82);
+}

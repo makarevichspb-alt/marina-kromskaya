@@ -28,6 +28,10 @@ window.MARINA_CONFIG = {
   // ЗАЩИЩЁННЫЙ РЕЖИМ (Cloudflare Worker): токен бота и ntfy.sh скрыты в секретах Cloudflare.
   leadProxyUrl: "https://marina-lead-proxy.makarevichspb.workers.dev",
 
+  // Коды регионов РФ (Наш.Дом.РФ / ЕИСЖС) для автообновляемой витрины раз в 2 дня:
+  // 78 = СПб, 47 = ЛО, 61 = Ростовская обл., 77 = Москва, 50 = МО, 23 = Краснодарский край и т.д.
+  showcaseRegions: "78,47",
+
   // Открытые поля очищены — вся отправка идёт через leadProxyUrl
   telegramBotToken: "",
   telegramChatId: "",
