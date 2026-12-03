@@ -24,16 +24,19 @@
     whatsappLink: "https://wa.me/qr/I7TEJQP6U4U2K1",
     maxLink: "https://max.ru/u/f9LHodD0cOIU6LUC005Vnyp9tiCvzGV9gjGuvDiHwqalAToUtyX7tgC09qM",
     photoUrl: "./assets/marina-portrait.jpg",
+    leadProxyUrl: "",
     telegramBotToken: "",
     telegramChatId: "",
-    crmSyncTopic: "nashe_marina_843110479_k7m9p3q2"
+    crmSyncTopic: ""
   };
 
   var cfg = Object.assign({}, DEFAULT_CONFIG, window.MARINA_CONFIG || {});
   cfg.telegramUsername = String(cfg.telegramUsername || "").replace(/^@+/, "").trim();
   cfg.phoneDigits = String(cfg.phoneDigits || "").replace(/\D/g, "");
+  cfg.leadProxyUrl = String(cfg.leadProxyUrl || "").trim();
   cfg.telegramBotToken = String(cfg.telegramBotToken || "").trim();
   cfg.telegramChatId = String(cfg.telegramChatId || "").trim();
+  cfg.crmSyncTopic = String(cfg.crmSyncTopic || "").trim();
 
   var tgApp = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 
@@ -291,8 +294,8 @@
     var elStatRate = document.getElementById("calcStatRate");
 
     if (elPrice) elPrice.textContent = formatMln(calcState.priceMln) + " млн ₽";
-    if (elDownPct) elDownPct.textContent = calcState.downPct + "%";
-    if (elDownRub) elDownRub.textContent = "(" + formatRub(downRub) + ")";
+    if (elDownPct) elDownPct.textContent = calcState.downPct === 0 ? "0% (Без ПВ)" : calcState.downPct + "%";
+    if (elDownRub) elDownRub.textContent = calcState.downPct === 0 ? "" : "(" + formatRub(downRub) + ")";
     if (elTerm) elTerm.textContent = pluralYears(calcState.termYears);
     if (elMonthly) elMonthly.textContent = formatRub(monthly) + "/мес";
     if (elNote) {
@@ -320,6 +323,66 @@
     }
   }
 
+  var PRESET_RATE_OPTIONS = {
+    family: {
+      label: "Ставка по семейной ипотеке:",
+      baseName: "Семейная",
+      rates: [2, 5.5, 6, 7.5, 8, 10, 12]
+    },
+    standard: {
+      label: "Ставка по стандартной ипотеке:",
+      baseName: "Стандартная",
+      rates: [13, 15, 19]
+    }
+  };
+
+  function renderPresetRates(presetKey, activeRate, activeBtn) {
+    var panel = document.getElementById("calcRatesPanel");
+    var labelEl = document.getElementById("calcRatesLabel");
+    var gridEl = document.getElementById("calcRatesGrid");
+    if (!panel || !labelEl || !gridEl) return;
+
+    var opt = PRESET_RATE_OPTIONS[presetKey];
+    if (!opt) {
+      panel.classList.add("hidden");
+      return;
+    }
+
+    panel.classList.remove("hidden");
+    labelEl.textContent = opt.label;
+    gridEl.innerHTML = "";
+
+    opt.rates.forEach(function (rateVal) {
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "rate-chip" + (Number(rateVal) === Number(activeRate) ? " is-active" : "");
+      chip.setAttribute("data-rate", String(rateVal));
+      chip.textContent = rateVal + "%";
+
+      chip.addEventListener("click", function () {
+        haptic("light");
+        gridEl.querySelectorAll(".rate-chip").forEach(function (c) {
+          c.classList.remove("is-active");
+        });
+        chip.classList.add("is-active");
+
+        calcState.rate = rateVal;
+        calcState.programName = opt.baseName + " " + rateVal + "%";
+
+        if (activeBtn) {
+          activeBtn.setAttribute("data-rate", String(rateVal));
+          activeBtn.setAttribute("data-name", calcState.programName);
+          var badge = activeBtn.querySelector(".preset-btn__rate");
+          if (badge) badge.textContent = rateVal + "%";
+        }
+
+        recalcMortgage();
+      });
+
+      gridEl.appendChild(chip);
+    });
+  }
+
   function initCalculator() {
     var priceInput = document.getElementById("calcPrice");
     var downInput = document.getElementById("calcDownPct");
@@ -343,9 +406,15 @@
           updateRangeFill(termInput);
         }
 
+        renderPresetRates(calcState.preset, calcState.rate, btn);
         recalcMortgage();
       });
     });
+
+    var initialActiveBtn = document.querySelector(".preset-btn.is-active");
+    if (initialActiveBtn) {
+      renderPresetRates(calcState.preset, calcState.rate, initialActiveBtn);
+    }
 
     if (priceInput) {
       updateRangeFill(priceInput);
@@ -356,11 +425,36 @@
       });
     }
 
+    var downChips = document.querySelectorAll(".down-chip");
+    function syncDownChips(pct) {
+      downChips.forEach(function (chip) {
+        var val = parseInt(chip.getAttribute("data-down"), 10);
+        chip.classList.toggle("is-active", val === pct);
+      });
+    }
+
+    downChips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        haptic("light");
+        var pct = parseInt(chip.getAttribute("data-down"), 10);
+        if (isNaN(pct)) return;
+        calcState.downPct = pct;
+        if (downInput) {
+          downInput.value = String(pct);
+          updateRangeFill(downInput);
+        }
+        syncDownChips(pct);
+        recalcMortgage();
+      });
+    });
+
     if (downInput) {
       updateRangeFill(downInput);
+      syncDownChips(calcState.downPct);
       downInput.addEventListener("input", function () {
         calcState.downPct = parseInt(downInput.value, 10);
         updateRangeFill(downInput);
+        syncDownChips(calcState.downPct);
         recalcMortgage();
       });
     }
@@ -625,6 +719,17 @@
     scrollToEl("#quiz");
   }
 
+  function sendViaProxy(leadText) {
+    return fetch(cfg.leadProxyUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: leadText })
+    }).then(function (res) {
+      if (!res.ok) throw new Error("Proxy error: " + res.status);
+      return res.json();
+    });
+  }
+
   function sendViaTelegramBot(leadText) {
     var url = "https://api.telegram.org/bot" + encodeURIComponent(cfg.telegramBotToken) + "/sendMessage";
     return fetch(url, {
@@ -677,7 +782,30 @@
     haptic("medium");
     var leadText = buildCrmLeadText(name, city, contact);
 
-    // Always mirror lead to instant cloud queue for Marina's Android CRM (zero copy-paste!)
+    // Mode 0 (Recommended): Secure Cloudflare Worker proxy (handles both Telegram & ntfy.sh without exposing tokens)
+    if (cfg.leadProxyUrl) {
+      var proxyBtn = document.getElementById("btnQuizSubmit");
+      var proxyLabel = document.getElementById("quizSubmitLabel");
+      if (proxyBtn) proxyBtn.disabled = true;
+      if (proxyLabel) proxyLabel.textContent = "Отправляем...";
+
+      sendViaProxy(leadText)
+        .then(function () {
+          showSuccessState(leadText, true, false);
+          showToast("Заявка успешно отправлена!");
+        })
+        .catch(function () {
+          showSuccessState(leadText, false, true);
+          openExternalUrl(buildTelegramUrl(leadText), true);
+        })
+        .finally(function () {
+          if (proxyBtn) proxyBtn.disabled = false;
+          if (proxyLabel) proxyLabel.textContent = "Получить подборку";
+        });
+      return;
+    }
+
+    // Legacy fallback: direct browser-to-ntfy / Telegram API
     sendToCrmQueue(leadText);
 
     // Mode A: Telegram Bot API configured in config.js

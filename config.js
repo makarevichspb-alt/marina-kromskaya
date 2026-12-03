@@ -25,8 +25,11 @@ window.MARINA_CONFIG = {
   // Фирменный портрет и логотип из папки assets/
   photoUrl: "./assets/marina-portrait.jpg",
 
-  // Авто-отправка заявок через Telegram-бота и напрямую в Android-CRM
-  telegramBotToken: "9171798064:AAEmEeECCihMQUGDpSaBaLGkw3s7-hUYbQE",
-  telegramChatId: "843110479",
-  crmSyncTopic: "nashe_marina_843110479_k7m9p3q2"
+  // ЗАЩИЩЁННЫЙ РЕЖИМ (Cloudflare Worker): токен бота и ntfy.sh скрыты в секретах Cloudflare.
+  leadProxyUrl: "https://marina-lead-proxy.makarevichspb.workers.dev",
+
+  // Открытые поля очищены — вся отправка идёт через leadProxyUrl
+  telegramBotToken: "",
+  telegramChatId: "",
+  crmSyncTopic: ""
 };
