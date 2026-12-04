@@ -21,7 +21,7 @@
   <!-- Telegram Mini App SDK (safe no-op in regular browsers) -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
-  <link rel="stylesheet" href="./styles.css?v=20261203-4" />
+  <link rel="stylesheet" href="./styles.css?v=20261204-5" />
 </head>
 <body>
   <div class="page-backdrop" aria-hidden="true"></div>
@@ -178,7 +178,7 @@
             </svg>
           </div>
           <div class="benefit-body">
-            <h3>Независимое сравнение 40+ застройщиков СПб, ЛО и всех городов России</h3>
+            <h3 id="advantagesDevelopersTitle">Независимое сравнение 40+ застройщиков СПб, ЛО и всех городов России</h3>
             <p>Менеджер одного ЖК хвалит только свой проект. Я объективно сравниваю локации, качество отделки, транспорт, школы и риски по всему рынку.</p>
           </div>
         </article>
@@ -309,7 +309,7 @@
     <section class="section-card" id="remote">
       <div class="section-head">
         <span class="section-eyebrow">Без перелётов и лишних трат</span>
-        <h2 class="section-title">Дистанционная покупка в СПб, ЛО и любом городе России</h2>
+        <h2 class="section-title" id="remoteSectionTitle">Дистанционная покупка в СПб, ЛО и любом городе России</h2>
         <p class="section-desc">
           Проводим сделку «под ключ» по всей России с защитой ваших средств через банковский счёт эскроу.
         </p>
@@ -566,9 +566,9 @@
                 <span class="option-card__title">Для себя</span>
                 <span class="option-card__sub">Комфортное жильё для жизни</span>
               </button>
-              <button type="button" class="option-card" data-field="goal" data-value="Переезд в СПб">
+              <button type="button" class="option-card" id="quizRelocateBtn" data-field="goal" data-value="Переезд в СПб">
                 <span class="option-card__title">Переезд в СПб</span>
-                <span class="option-card__sub">Из Ростова-на-Дону или другого города</span>
+                <span class="option-card__sub">Из другого города или региона</span>
               </button>
               <button type="button" class="option-card" data-field="goal" data-value="Инвестиция">
                 <span class="option-card__title">Инвестиция</span>
@@ -576,7 +576,7 @@
               </button>
               <button type="button" class="option-card" data-field="goal" data-value="Ребёнку-студенту">
                 <span class="option-card__title">Ребёнку-студенту</span>
-                <span class="option-card__sub">Удобная локация рядом с вузами и метро</span>
+                <span class="option-card__sub">Удобная локация рядом с вузами и транспортом</span>
               </button>
             </div>
           </div>
@@ -674,9 +674,9 @@
 
               <div class="field-group">
                 <label for="inputCity" class="input-label">Ваш город</label>
-                <div class="quick-city-pills">
-                  <button type="button" class="mini-pill" data-city="Ростов-на-Дону">Ростов-на-Дону</button>
+                <div class="quick-city-pills" id="quickCityPills">
                   <button type="button" class="mini-pill" data-city="Санкт-Петербург">Санкт-Петербург</button>
+                  <button type="button" class="mini-pill" data-city="Ростов-на-Дону">Ростов-на-Дону</button>
                   <button type="button" class="mini-pill" data-city="Москва">Москва</button>
                 </div>
                 <input
@@ -685,7 +685,7 @@
                   name="clientCity"
                   class="text-input"
                   autocomplete="address-level2"
-                  placeholder="Например: Ростов-на-Дону или Санкт-Петербург"
+                  placeholder="Например: Санкт-Петербург или другой город"
                 />
               </div>
 
@@ -787,7 +787,7 @@
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Config must load before app.js -->
-  <script src="./config.js?v=20261203-4"></script>
-  <script src="./app.js?v=20261203-4"></script>
+  <script src="./config.js?v=20261204-2"></script>
+  <script src="./app.js?v=20261204-2"></script>
 </body>
 </html>
